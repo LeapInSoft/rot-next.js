@@ -30,12 +30,12 @@ new Display().destroy();
 const map: BaseMap = new Arena(20, 20);
 const mapNamespace: typeof Maps = MapNamespace;
 const displayOptions: DisplayOptions = new Display().getOptions();
-const createMap: CreateCallback = (_x, _y, _contents) => {};
+const createMap: CreateCallback = () => {};
 const callbacks: [ComputeCallback, LightPassesCallback, PassableCallback, VisibilityCallback] = [
-	(_x, _y) => true,
-	(_x, _y) => true,
-	(_x, _y) => true,
-	(_x, _y, _radius, _visibility) => {},
+	() => true,
+	() => true,
+	() => true,
+	() => {},
 ];
 const dungeonType: Dungeon | null = null;
 const roomType: Room | null = null;

@@ -339,9 +339,6 @@ describe("Display", function() {
 				node.style.width = (node.width*scale)+"px";
 				node.style.height = (node.height*scale)+"px";
 
-				const cellW = node.offsetWidth/10;
-				const cellH = node.offsetHeight/10;
-
 				const e = {clientX: 100 + node.width*scale - 1, clientY: 100 + node.height*scale - 1};
 				const pos = eventToPosition(d, e);
 				expect(pos[0]).toBe(9);
@@ -356,9 +353,6 @@ describe("Display", function() {
 				const scale = 2;
 				node.style.transform = "scale(" + scale + ")";
 				node.style.transformOrigin = "0 0";
-
-				const cellW = node.offsetWidth/10;
-				const cellH = node.offsetHeight/10;
 
 				const e = {clientX: 100 + node.width*scale - 1, clientY: 100 + node.height*scale - 1};
 				const pos = eventToPosition(d, e);
@@ -437,7 +431,6 @@ describe("Display", function() {
 			it("should compute inside canvas", function() {
 				const d = new ROT.Display({width:64, height:64, layout:"tile", tileWidth:32, tileHeight:32});
 				appendToBody(d);
-				const node = canvasFor(d);
 				const e = {clientX: 100+10, clientY: 100+40};
 				const pos = eventToPosition(d, e);
 				expect(pos[0]).toBe(0);

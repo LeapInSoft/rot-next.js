@@ -80,7 +80,7 @@ export class Cellular extends Map {
 		}));
 
 		this.cells = newMap;
-		callback && this.serviceCallback(callback);
+		if (callback) { this.serviceCallback(callback); }
 		return this;
 	}
 
@@ -140,7 +140,7 @@ export class Cellular extends Map {
 			}
 		}
 		if (!allFreeSpace.length) {
-			callback && this.serviceCallback(callback);
+			if (callback) { this.serviceCallback(callback); }
 			return;
 		}
 
@@ -177,7 +177,7 @@ export class Cellular extends Map {
 			}
 		}
 
-		callback && this.serviceCallback(callback);
+		if (callback) { this.serviceCallback(callback); }
 	}
 
 	/**

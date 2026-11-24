@@ -50,10 +50,10 @@
   "scripts": {
     "clean": "node scripts/clean.cjs",
     "build": "npm run typecheck && npm run bundle && npm run addons:build && npm run docs",
-    "typecheck": "tsc --project tsconfig.json && node scripts/resolve-paths.cjs",
+    "typecheck": "tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
     "typecheck:tests": "tsc --project tsconfig.tests.json",
     "typecheck:consumer": "npm run typecheck && npm run addons:build && tsc --project tests/types/tsconfig.json --noEmit && tsc --project tests/types/display-tsconfig.json --noEmit",
-    "lint": "eslint .",
+    "lint": "eslint src tests addons",
     "bundle": "rollup --config rollup.config.mjs",
     "docs": "typedoc --out doc --readme none --excludePrivate --excludeProtected --validation.invalidLink --name \"rot-next.js\" src/index.ts",
     "prepack": "npm run build",

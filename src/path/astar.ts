@@ -97,11 +97,11 @@ export class AStar extends Path {
 				return (Math.abs(x-this.fromX) + Math.abs(y-this.fromY));
 			break;
 
-			case 6:
+			case 6: {
 				const dx = Math.abs(x - this.fromX);
 				const dy = Math.abs(y - this.fromY);
 				return dy + Math.max(0, (dx-dy)/2);
-			break;
+			}
 
 			case 8: 
 				return Math.max(Math.abs(x-this.fromX), Math.abs(y-this.fromY));

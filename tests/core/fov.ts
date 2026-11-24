@@ -92,14 +92,6 @@ describe("FOV", function() {
 		"#####"
 	];
 
-	const MAP8_PARTIAL = [
-		"#####",
-		"##..#",
-		"#.@.#",
-		"#...#",
-		"#####"
-	];
-
 	const RESULT_MAP8_RING1 = [
 		".....",
 		".....",
@@ -128,7 +120,7 @@ describe("FOV", function() {
 
 	const checkResult = function(fov: Pick<InstanceType<typeof ROT.FOV.DiscreteShadowcasting>, "compute">, center: [number, number], result: string[]) {
 		const used: Record<string, number> = {};
-		const callback = function(x: number, y: number, dist: number) {
+		const callback = function(x: number, y: number) {
 			expect(result[y].charAt(x)).toEqual(".");
 			used[x+","+y] = 1;
 		}
@@ -144,7 +136,7 @@ describe("FOV", function() {
 
 	const checkResult90Degrees = function(fov: InstanceType<typeof ROT.FOV.RecursiveShadowcasting>, dir: number, center: [number, number], result: string[]) {
 		const used: Record<string, number> = {};
-		const callback = function(x: number, y: number, dist: number) {
+		const callback = function(x: number, y: number) {
 			expect(result[y].charAt(x)).toEqual(".");
 			used[x+","+y] = 1;
 		}
@@ -160,7 +152,7 @@ describe("FOV", function() {
 
 	const checkResult180Degrees = function(fov: InstanceType<typeof ROT.FOV.RecursiveShadowcasting>, dir: number, center: [number, number], result: string[]) {
 		const used: Record<string, number> = {};
-		const callback = function(x: number, y: number, dist: number) {
+		const callback = function(x: number, y: number) {
 			expect(result[y].charAt(x)).toEqual(".");
 			used[x+","+y] = 1;
 		}

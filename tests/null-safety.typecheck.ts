@@ -3,5 +3,6 @@
 const nullString: string = null;
 // @ts-expect-error undefined must not be assignable to a non-nullable type.
 const undefinedString: string = undefined;
+void [nullString, undefinedString];
 
 export {};

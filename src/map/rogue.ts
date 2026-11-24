@@ -113,7 +113,7 @@ export class Rogue extends Map {
 		let ncgx;
 		let ncgy;
 
-		let found = false;
+		let found: boolean;
 		let room;
 		let otherRoom;
 		let dirToCheck;
@@ -151,9 +151,9 @@ export class Rogue extends Map {
 				if (otherRoom["connections"].length === 0) {
 					otherRoom["connections"].push([cgx, cgy]);
 
+					found = true;
 					cgx = ncgx;
 					cgy = ncgy;
-					found = true;
 				}
 
 			} while (dirToCheck.length > 0 && found === false);

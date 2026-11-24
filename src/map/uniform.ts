@@ -58,7 +58,7 @@ export class Uniform extends Dungeon {
 		if (this.width < 5 || this.height < 5) { return null; }
 
 		const t1 = Date.now();
-		while (1) {
+		for (;;) {
 			const t2 = Date.now();
 			if (t2 - t1 > this.options.timeLimit) {
 				this.resetGeneration();
@@ -155,7 +155,7 @@ export class Uniform extends Dungeon {
 				if (firstRoom) { this.connected.push(firstRoom); }
 			} /* first one is always connected */
 			
-			while (1) {
+			for (;;) {
 				/* 1. pick random connected room */
 				const connected = RNG.getItem(this.connected);
 				if (!connected) { break; }

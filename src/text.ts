@@ -128,7 +128,7 @@ function breakLines(tokens: TextToken[], maxWidth: number) {
 
 			/* is it possible to break within this token? */
 			let index = -1;
-			while (1) {
+			for (;;) {
 				const nextIndex = token.value.indexOf(" ", index+1);
 				if (nextIndex === -1) { break; }
 				if (lineLength + nextIndex > maxWidth) { break; }

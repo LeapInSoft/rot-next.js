@@ -110,16 +110,14 @@ describe("EventQueue", function() {
 		q.add(123, 5);
 
 		const map = vi.spyOn(Array.prototype, "map");
-		let event: number | null = null;
-		let mapCalls = 0;
 		try {
-			event = q.get();
-			mapCalls = map.mock.calls.length;
+			const event = q.get();
+			const mapCalls = map.mock.calls.length;
+			expect(event).toEqual(123);
+			expect(mapCalls).toBe(0);
 		} finally {
 			map.mockRestore();
 		}
-		expect(event).toEqual(123);
-		expect(mapCalls).toBe(0);
 	});
 
 	it("should maintain event order for same timestamps", function() {

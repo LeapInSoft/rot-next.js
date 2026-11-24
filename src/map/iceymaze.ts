@@ -26,13 +26,13 @@ export class IceyMaze extends Map {
 		width -= (width % 2 ? 1 : 2);
 		height -= (height % 2 ? 1 : 2);
 
-		let cx = 0;
-		let cy = 0;
-		let nx = 0;
-		let ny = 0;
+		let cx: number;
+		let cy: number;
+		let nx: number;
+		let ny: number;
 
 		let done = 0;
-		let blocked = false;
+		let blocked: boolean;
 		const dirs = [
 			[0, 0],
 			[0, 0],

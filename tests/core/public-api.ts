@@ -21,7 +21,6 @@ import { Term } from '@/src/display/term.js';
 import {
 	Arena,
 	BaseMap,
-	BasePath,
 	Maps,
 	Map as MapNamespace,
 	MinHeap,

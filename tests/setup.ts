@@ -1,6 +1,7 @@
 import { createCanvas, type Canvas as NativeCanvas, type SKRSContext2D } from "@napi-rs/canvas";
 
 const canvases = new WeakMap<HTMLCanvasElement, { nativeCanvas: NativeCanvas; context: SKRSContext2D }>();
+const contextCanvases = new WeakMap<object, HTMLCanvasElement>();
 
 Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
 	value: function(this: HTMLCanvasElement, contextType: string) {
@@ -8,9 +9,8 @@ Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
 	const existing = canvases.get(this);
 	if (existing) { return existing.context; }
 
-	const element = this;
-	const nativeCanvas = createCanvas(element.width, element.height);
-	Object.defineProperties(element, {
+	const nativeCanvas = createCanvas(this.width, this.height);
+	Object.defineProperties(this, {
 		width: {
 			configurable: true,
 			get: () => nativeCanvas.width,
@@ -24,8 +24,8 @@ Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
 	});
 
 	const context = new Proxy(nativeCanvas.getContext("2d"), {
-		get(target, property) {
-			if (property === "canvas") { return element; }
+		get(target, property, receiver) {
+			if (property === "canvas") { return contextCanvases.get(receiver); }
 			const value = Reflect.get(target, property, target);
 			return typeof value === "function" ? value.bind(target) : value;
 		},
@@ -33,7 +33,8 @@ Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
 			return Reflect.set(target, property, value, target);
 		}
 	});
-	canvases.set(element, { nativeCanvas, context });
+	canvases.set(this, { nativeCanvas, context });
+	contextCanvases.set(context, this);
 	return context;
 	}
 });

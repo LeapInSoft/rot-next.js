@@ -34,15 +34,13 @@ export function format(template: string, ...args: unknown[]): string {
 	const replacer = function(match: string, group1: string, group2: string, index: number): string {
 		if (template.charAt(index-1) === "%") { return match.substring(1); }
 		if (!args.length) { return match; }
-		let obj: unknown = args[0];
-
 		const group = group1 || group2;
 		const parts = group.split(",");
 		const name = parts.shift() || "";
 		const method = map[name.toLowerCase()];
 		if (!method) { return match; }
 
-		obj = args.shift();
+		const obj = args.shift();
 		const target = Object(obj);
 		const methodValue = Reflect.get(target, method);
 		if (typeof methodValue !== "function") { return match; }
