@@ -13,7 +13,6 @@ export default defineConfig({
 		environment: "happy-dom",
 		include: [
 			"tests/core/**/*.ts",
-			"tests/examples/**/*.ts",
 			"tests/addons/**/*.ts"
 		],
 		setupFiles: ["./tests/setup.ts"],

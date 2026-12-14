@@ -1,6 +1,7 @@
-import type {GridCoordinate} from '../core/grid.js';
-
-export type {GridCoordinate} from '../core/grid.js';
+export interface GridCoordinate {
+	readonly x: number;
+	readonly y: number;
+}
 
 export type Direction = 'north' | 'south' | 'east' | 'west';
 
@@ -69,13 +70,25 @@ export interface GameState {
 }
 
 export type GameAction =
-	| {readonly type: 'move'; readonly direction: Direction}
-	| {readonly type: 'wait'}
-	| {readonly type: 'pickup'}
-	| {readonly type: 'use'; readonly itemId: string}
-	| {readonly type: 'equip'; readonly itemId: string};
+	| { readonly type: 'move'; readonly direction: Direction }
+	| { readonly type: 'wait' }
+	| { readonly type: 'pickup' }
+	| { readonly type: 'use'; readonly itemId: string }
+	| { readonly type: 'equip'; readonly itemId: string };
 
 export interface GameTransition {
 	readonly state: GameState;
 	readonly messages: readonly string[];
+}
+
+export interface DamageResult {
+	readonly damage: number;
+	readonly remainingHp: number;
+	readonly defeated: boolean;
+}
+
+export interface InventoryResult {
+	readonly state: GameState;
+	readonly messages: readonly string[];
+	readonly changed: boolean;
 }

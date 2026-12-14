@@ -3,8 +3,9 @@
 The examples in this directory demonstrate the supported ways to consume
 `rot-next.js`. They render the same basic 11x5 room and `@` player marker.
 
-Examples are demonstrations, not maintained application templates or addon
-packages. Use the public package entry points below instead of imports from
+Most examples are demonstrations. The [`basic-rogue/`](basic-rogue/) example
+is a standalone TypeScript template you can copy-paste to start a new game.
+Use the public package entry points below instead of imports from
 `src/` or generated implementation files.
 
 ## Setup
@@ -95,32 +96,36 @@ http://localhost:8080/examples/bundled-modules/
 Regenerate `dist/example.bundle.js` after changing `example.source.js` or rebuilding
 `lib/`.
 
-## Basic addon composition
+## Basic Rogue — TypeScript game template
 
-[`basic-addon/index.html`](basic-addon/index.html) is a complete, deterministic
-combat slice rendered with `ROT.Display`. It combines entity and component
-registries, typed events, and a bounded message buffer in a repo-like
-`domain`, `application`, `adapters`, `content`, and `tests` structure. The slice
-includes player movement, melee combat, HP, death, XP, loot, inventory, a healing
-potion, and weapon/armor slots.
+[`basic-rogue/`](basic-rogue/) is a standalone TypeScript + Vite project that
+demonstrates a complete, deterministic combat slice rendered with `ROT.Display`.
+It combines entity and component registries, typed events, and a bounded message
+buffer in a layered `domain`, `application`, `adapters`, `content`, and `tests`
+structure. The slice includes player movement, melee combat, HP, death, XP,
+loot, inventory, a healing potion, and weapon/armor slots.
 
-Build the library and addon modules, then serve the repository from the root:
+This is a **copy-paste template** — it has its own `package.json` and can be
+extracted to start a new game independently of this repository:
 
-```text
-npm run build
-npm run examples:serve
+```sh
+cd examples/basic-rogue
+npm install
+npm run dev
 ```
 
-Open:
-
-```text
-http://localhost:8080/examples/basic-addon/
-```
+Open the URL shown by Vite (typically `http://localhost:5173`).
 
 Use the arrow keys to move or attack, Space to wait, and `G` to pick up loot.
 Press `1` to use a potion, `2` to equip a weapon, or `3` to equip armor. The HUD
-shows player/monster health, XP, equipment, inventory, and recent messages. The
-example does not write game messages to the terminal.
+shows player/monster health, XP, equipment, inventory, and recent messages.
+
+Run tests with:
+
+```sh
+cd examples/basic-rogue
+npm test
+```
 
 ## Automated smoke tests
 

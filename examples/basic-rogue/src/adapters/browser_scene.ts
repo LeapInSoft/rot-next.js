@@ -1,10 +1,28 @@
+import type { Display } from 'rot-next.js';
+import type { EntityRegistry, ComponentRegistry } from 'rot-next.js/addons/entities/registry.js';
+import type { TextBuffer } from 'rot-next.js/addons/text/text_buffer.js';
+import type { GameState } from '../domain/types.js';
 
+interface IdentifiedEntity {
+	readonly id: string;
+	readonly name: string;
+}
 
-const mapOptions = {width: 11, height: 9, top: 1};
+interface PositionComponent {
+	readonly entityId: string;
+	readonly x: number;
+	readonly y: number;
+}
 
+const mapOptions = { width: 11, height: 9, top: 1 };
 
-export function draw(display, entities, positions, messages) {
-	return state => {
+export function draw(
+	display: Display,
+	entities: EntityRegistry<IdentifiedEntity>,
+	positions: ComponentRegistry<PositionComponent>,
+	messages: TextBuffer,
+) {
+	return (state: GameState) => {
 		for (let x = 0; x < mapOptions.width; x++) {
 			for (let y = 0; y < mapOptions.height; y++) {
 				// side-effect: draw the room into the display.
@@ -19,11 +37,11 @@ export function draw(display, entities, positions, messages) {
 			}
 		}
 
-		state.groundLoot.forEach(({position}) => {
+		state.groundLoot.forEach(({ position }) => {
 			display.draw(position.x, position.y + mapOptions.top, '!', 'chartreuse');
 		});
 
-		const {player, monster} = state;
+		const { player, monster } = state;
 		const hero = entities.get(player.id);
 		const goblin = entities.get(monster.id);
 		if (!hero || !goblin) {
@@ -47,7 +65,7 @@ export function draw(display, entities, positions, messages) {
 		display.drawText(13, 9, `${goblin.name}: ${monster.alive ? `${monster.hp} HP` : 'defeated'}`);
 		display.drawText(13, 11, 'Items:');
 		const inventory = player.inventory.length
-			? player.inventory.map(({name}) => name).join(', ')
+			? player.inventory.map(({ name }) => name).join(', ')
 			: '(empty)';
 		display.drawText(13, 12, inventory);
 		display.drawText(0, 12, 'Messages:');

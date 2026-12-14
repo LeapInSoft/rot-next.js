@@ -1,26 +1,23 @@
-import type {GameAction, GameItem} from './types.js';
+import type { GameAction, GameItem } from '../domain/types.js';
 
-export function gameActionForKey(
-	key: string,
-	inventory: readonly GameItem[],
-): GameAction | undefined {
+export function gameActionForKey(key: string, inventory: readonly GameItem[]): GameAction | undefined {
 	const direction = key === 'ArrowUp'
 		? 'north'
 		: key === 'ArrowDown'
 			? 'south'
 			: key === 'ArrowLeft'
-			? 'west'
-			: key === 'ArrowRight'
-			? 'east'
-			: undefined;
+				? 'west'
+				: key === 'ArrowRight'
+					? 'east'
+					: undefined;
 	if (direction) {
-		return {type: 'move', direction};
+		return { type: 'move', direction };
 	}
 	if (key === ' ') {
-		return {type: 'wait'};
+		return { type: 'wait' };
 	}
 	if (key === 'g' || key === 'G') {
-		return {type: 'pickup'};
+		return { type: 'pickup' };
 	}
 
 	const selectedItem = key === '1'
@@ -32,7 +29,7 @@ export function gameActionForKey(
 				: undefined;
 	return selectedItem
 		? selectedItem.type === 'potion'
-			? {type: 'use', itemId: selectedItem.id}
-			: {type: 'equip', itemId: selectedItem.id}
+			? { type: 'use', itemId: selectedItem.id }
+			: { type: 'equip', itemId: selectedItem.id }
 		: undefined;
 }
