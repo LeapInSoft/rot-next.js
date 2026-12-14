@@ -1,8 +1,32 @@
 # Game state transitions
 
-`game_state.ts` provides a generic helper for composing pure game-state
-transitions. It does not own your state model or execute side effects; your
-application defines the state, actions, events, effects, and failures.
+`game_state.ts` provides a generic state store and a helper for composing pure
+game-state transitions. The store owns the current state and the immediately
+previous snapshot. Transitions remain consumer-defined and side effects remain
+the application's responsibility.
+
+## State store
+
+Create a store with an initial state, read its current or previous snapshot, and
+subscribe to changes. `setState` publishes a change only when fields differ.
+Each patch entry contains the changed field path and its previous and next
+values. Plain objects are diffed recursively; arrays and other values are
+treated as a single field. State updates should be immutable so the previous
+snapshot remains intact.
+
+```ts
+import {createStateStore} from './game_state';
+
+const store = createStateStore({player: {hp: 10}});
+store.subscribe(({previousState, state, patch}) => {
+	console.log(previousState, state, patch);
+});
+store.setState({player: {hp: 8}});
+```
+
+The store keeps only one previous snapshot. Unsubscribe by calling the function
+returned from `subscribe`. `getPreviousState` returns `undefined` until the
+first state change.
 
 ## Usage
 

@@ -1,5 +1,6 @@
 import {Display} from '../../../../lib/index.js';
 import {ComponentRegistry, EntityRegistry} from '../../../../lib/addons/entities/registry.js';
+import {createStateStore} from '../../../../lib/addons/game_state/game_state.js';
 import {TypedEventBus} from '../../../../lib/addons/pubsub/event_bus.js';
 import {TextBuffer} from '../../../../lib/addons/text/text_buffer.js';
 import {createInitialGameState, transitionGame} from '../application/game_service.js';
@@ -21,16 +22,17 @@ export function createBasicAddonScene() {
 	entities.add(hero);
 	entities.add(goblin);
 
-	let state = createInitialGameState();
-	positions.set({entityId: hero.id, ...state.player.position});
-	positions.set({entityId: goblin.id, ...state.monster.position});
+	const stateStore = createStateStore(createInitialGameState());
+	const initialState = stateStore.getState();
+	positions.set({entityId: hero.id, ...initialState.player.position});
+	positions.set({entityId: goblin.id, ...initialState.monster.position});
 
-	const updatePositions = () => {
+	const updatePositions = state => {
 		positions.set({entityId: hero.id, ...state.player.position});
 		positions.set({entityId: goblin.id, ...state.monster.position});
 	};
 
-	const drawScene = () => {
+	const drawScene = state => {
 		for (let x = 0; x < mapOptions.width; x++) {
 			for (let y = 0; y < mapOptions.height; y++) {
 				// side-effect: draw the room into the display.
@@ -76,26 +78,29 @@ export function createBasicAddonScene() {
 		});
 	};
 
+	stateStore.subscribe(({state: nextState}) => {
+		updatePositions(nextState);
+	});
+
 	const gameActor = {
 		act(action) {
-			const transition = transitionGame(state, action);
-			state = transition.state;
-			updatePositions();
+			const transition = transitionGame(stateStore.getState(), action);
+			stateStore.setState(transition.state);
 			transition.messages.forEach(message => events.emit({type: 'message', message}));
-			events.emit({type: 'updated'});
+			events.emit({type: 'updated', state: stateStore.getState()});
 		},
 	};
 
 	events.subscribe('message', event => {
 		messages.append(event.message);
 	});
-	events.subscribe('updated', () => {
-		drawScene();
+	events.subscribe('updated', ({state: nextState}) => {
+		drawScene(nextState);
 	});
 
 	const handleKeyDown = event => {
 		// side-effect: translate keyboard input into a game action.
-		const action = gameActionForKey(event.key, state.player.inventory);
+		const action = gameActionForKey(event.key, stateStore.getState().player.inventory);
 		if (action) {
 			event.preventDefault();
 			gameActor.act(action);
@@ -104,7 +109,7 @@ export function createBasicAddonScene() {
 	document.addEventListener('keydown', handleKeyDown);
 
 	messages.append('Find the goblin. Move with the arrow keys.');
-	drawScene();
+	drawScene(stateStore.getState());
 
 	return {
 		display,
@@ -112,7 +117,7 @@ export function createBasicAddonScene() {
 		positions,
 		events,
 		messages,
-		getState: () => state,
+		getState: () => stateStore.getState(),
 		act: action => gameActor.act(action),
 		destroy() {
 			document.removeEventListener('keydown', handleKeyDown);
