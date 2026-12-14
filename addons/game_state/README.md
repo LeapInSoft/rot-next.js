@@ -45,7 +45,11 @@ the original state.
 ## Example
 
 ```ts
-import {composeTransitions, type StateTransition} from './game_state';
+import {composeTransitions, createStateStore, type StateTransition} from './game_state';
+
+interface CounterState {
+	value: number;
+}
 
 type Action =
 	| {type: 'increment'; amount: number}
@@ -64,14 +68,14 @@ interface SaveEffect {
 type Failure = 'amount-must-be-positive';
 
 type CounterTransition = StateTransition<
-	number,
+	CounterState,
 	Action,
 	CounterEvent,
 	SaveEffect,
 	Failure
 >;
 
-const increment: CounterTransition = (state, action) => {
+const increment: CounterTransition = ({value}, action) => {
 	if (action.type !== 'increment') {
 		return {status: 'unhandled'};
 	}
@@ -79,48 +83,59 @@ const increment: CounterTransition = (state, action) => {
 		return {status: 'failed', failure: 'amount-must-be-positive'};
 	}
 
-	const value = state + action.amount;
+	const next = value + action.amount;
 	return {
 		status: 'applied',
-		state: value,
-		events: [{type: 'counter-changed', value}],
-		effects: [{type: 'save-counter', value}],
+		state: {value: next},
+		events: [{type: 'counter-changed', value: next}],
+		effects: [{type: 'save-counter', value: next}],
 	};
 };
 
-const decrement: CounterTransition = (state, action) => {
+const decrement: CounterTransition = ({value}, action) => {
 	if (action.type !== 'decrement') {
 		return {status: 'unhandled'};
 	}
 
-	const value = state - action.amount;
+	const next = value - action.amount;
 	return {
 		status: 'applied',
-		state: value,
-		events: [{type: 'counter-changed', value}],
-		effects: [{type: 'save-counter', value}],
+		state: {value: next},
+		events: [{type: 'counter-changed', value: next}],
+		effects: [{type: 'save-counter', value: next}],
 	};
 };
 
-const result = composeTransitions(
-	10,
-	{type: 'increment', amount: 2},
-	[increment, decrement],
-);
+// The store owns the current state; transitions compute the next state.
+const store = createStateStore({value: 10});
+store.subscribe(({patch}) => {
+	// Each patch entry carries the field path, e.g. ['value'], plus its old and new values.
+	const [{path, previousValue, nextValue}] = patch;
+	console.log(`${path.join('.')}: ${previousValue} -> ${nextValue}`);
+});
 
-if (result.status === 'applied') {
-	// Use the new state and publish events; execute effects in your app layer.
-	console.log(result.state, result.events, result.effects);
-} else if (result.status === 'failed') {
-	// The composition retains the original state when a transition fails.
-	console.error(result.state, result.failure);
-} else {
-	// No transition handled this action; state is unchanged.
-	console.log(result.state);
-}
+const dispatch = (action: Action) => {
+	const result = composeTransitions(store.getState(), action, [increment, decrement]);
+
+	if (result.status === 'applied') {
+		// Commit the new state; publish events and execute effects in your app layer.
+		store.setState(result.state);
+		console.log(result.events, result.effects);
+	} else if (result.status === 'failed') {
+		// The composition retains the original state when a transition fails.
+		console.error(result.failure);
+	} else {
+		// No transition handled this action; state is unchanged.
+	}
+};
+
+dispatch({type: 'increment', amount: 2}); // logs "value: 10 -> 12"
+dispatch({type: 'decrement', amount: 5}); // logs "value: 12 -> 7"
 ```
 
 Handlers must not mutate their inputs. A failed result from the composition
 contains the original state, even if a handler reports a failure. Events and
 effects are data returned to the caller; `composeTransitions` does not publish
-or execute them.
+or execute them. The store is optional: use it when you want change
+notification and field-level patches, or keep the state yourself and call
+`composeTransitions` with it directly.
