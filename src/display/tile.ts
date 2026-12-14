@@ -1,5 +1,5 @@
-import { Canvas } from "@/src/display/canvas.js";
-import type { DisplayData } from "@/src/display/types.js";
+import { Canvas, requireCanvasContext } from "@/src/display/canvas.js";
+import { CanvasContextFactory, DisplayData } from "@/src/display/types.js";
 import { getCanvasImageSource } from "@/src/display/tile-source.js";
 
 /**
@@ -8,10 +8,12 @@ import { getCanvasImageSource } from "@/src/display/tile-source.js";
  */
 export class Tile extends Canvas {
 	colorCanvas: HTMLCanvasElement;
+	private colorContext: CanvasRenderingContext2D;
 
-	constructor() {
-		super();
-		this.colorCanvas = document.createElement("canvas");
+	constructor(context: object, contextFactory: CanvasContextFactory) {
+		super(requireCanvasContext(context), contextFactory);
+		this.colorContext = this.createContext();
+		this.colorCanvas = this.colorContext.canvas;
 	}
 
 	draw(data: DisplayData, clearBefore: boolean) {
@@ -42,8 +44,7 @@ export class Tile extends Canvas {
 			
 			if (this.options.tileColorize) { // apply colorization
 				const canvas = this.colorCanvas;
-				const context = canvas.getContext("2d");
-				if (!context) { throw new Error("2D canvas context is unavailable"); }
+				const context = this.colorContext;
 				context.globalCompositeOperation = "source-over";
 				context.clearRect(0, 0, tileWidth, tileHeight);
 

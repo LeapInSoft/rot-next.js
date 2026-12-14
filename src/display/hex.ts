@@ -1,5 +1,5 @@
-import { Canvas } from "@/src/display/canvas.js";
-import { DisplayData } from "@/src/display/types.js";
+import { Canvas, requireCanvasContext } from "@/src/display/canvas.js";
+import { CanvasContextFactory, DisplayData } from "@/src/display/types.js";
 import { mod } from "@/src/util.js";
 
 /**
@@ -11,8 +11,8 @@ export class Hex extends Canvas {
 	spacingY: number;
 	hexSize: number;
 
-	constructor() {
-		super();
+	constructor(context: object, contextFactory: CanvasContextFactory) {
+		super(requireCanvasContext(context), contextFactory);
 		this.spacingX = 0;
 		this.spacingY = 0;
 		this.hexSize = 0;

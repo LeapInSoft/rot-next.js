@@ -2,6 +2,7 @@ export {RNG, createRNG} from '@/src/rng.js';
 export type {RandomSource} from '@/src/rng.js';
 export {createPRNG} from '@/src/prng.js';
 export {Display} from "@/src/display/display.js";
+export type {CanvasContextFactory} from "@/src/display/types.js";
 export {Backend} from "@/src/display/backend.js";
 export type {DisplayOptions} from "@/src/display/types.js";
 export {StringGenerator} from "@/src/stringgenerator.js";

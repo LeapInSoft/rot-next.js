@@ -472,6 +472,11 @@ describe("Display", function() {
 
 	describe("tile colorization", function() {
 		it("should reuse cell colors for every character in the canvas tile backend", function() {
+			const createContext = () => {
+				const context = document.createElement("canvas").getContext("2d");
+				if (!context) { throw new Error("2D canvas context is unavailable"); }
+				return context;
+			};
 			const render = function(chars: string[]) {
 				const tileSet = createCanvas(1, 1);
 				const tileContext = tileSet.getContext("2d");
@@ -489,11 +494,12 @@ describe("Display", function() {
 					tileSet:tileSet as unknown as HTMLCanvasElement,
 					tileColorize:true
 				});
-				const backend = new Tile();
+				const backend = new Tile(createContext(), createContext);
 				backend.setOptions(display.getOptions());
 				vi.spyOn(backend.ctx, "drawImage").mockImplementation(() => undefined);
 				backend.draw([0, 0, chars, "#ff0000", "#0000ff"], true);
-				const context = backend.colorCanvas.getContext("2d") as CanvasRenderingContext2D;
+				const context = backend.colorCanvas.getContext("2d");
+				if (!context) { throw new Error("2D canvas context is unavailable"); }
 				return Array.from(context.getImageData(0, 0, 1, 1).data);
 			}
 

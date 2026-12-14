@@ -5,11 +5,15 @@ import { Tile } from "@/src/display/tile.js";
 import { TileGL } from "@/src/display/tile_gl.js";
 import { Term } from "@/src/display/term.js";
 import * as Text from "@/src/text.js";
-import type { DisplayData, DisplayEventCoordinates, DisplayOptions, DisplayTouchEventCoordinates, LayoutType } from "@/src/display/types.js";
+import type { CanvasContextFactory, DisplayData, DisplayEventCoordinates, DisplayOptions, DisplayTouchEventCoordinates, LayoutType } from "@/src/display/types.js";
 import { DEFAULT_WIDTH, DEFAULT_HEIGHT } from "@/src/constants.js";
 
 interface BackendConstructor {
-	new (): Backend;
+	new (context: object, contextFactory: CanvasContextFactory): Backend;
+	prototype: Backend;
+}
+
+interface BackendPrototype {
 	prototype: Backend;
 }
 
@@ -28,12 +32,19 @@ interface TextToken {
 	value?: string;
 }
 
-const BACKENDS: Record<LayoutType, BackendConstructor> = {
-	hex: Hex,
-	rect: Rect,
-	tile: Tile,
-	"tile-gl": TileGL,
-	term: Term,
+const createCanvasContext: CanvasContextFactory<CanvasRenderingContext2D> = () => {
+	const canvas = document.createElement("canvas");
+	const context = canvas.getContext("2d");
+	if (!context) { throw new Error("2D canvas context is unavailable"); }
+	return context;
+};
+
+const BACKENDS: Record<LayoutType, (context: () => object, contextFactory: CanvasContextFactory) => Backend> = {
+	hex: (context, contextFactory) => new Hex(context(), contextFactory),
+	rect: (context, contextFactory) => new Rect(context(), contextFactory),
+	tile: (context, contextFactory) => new Tile(context(), contextFactory),
+	"tile-gl": () => new TileGL(),
+	term: () => new Term(),
 };
 
 const DEFAULT_OPTIONS: DisplayOptions = {
@@ -59,24 +70,36 @@ const DEFAULT_OPTIONS: DisplayOptions = {
 /**
  * @class Visual map display
  */
-export class Display {
+export class Display<TContext extends object = object> {
 	private data: Record<string, DisplayData> = {};
 	private dirty: boolean|Record<string, boolean> = false;
 	private options: DisplayOptions = {...DEFAULT_OPTIONS};
 	private backend: Backend;
 	private scheduledBackend: Backend;
 	private destroyed = false;
+	private context: object | undefined;
+	private readonly contextFactory: CanvasContextFactory;
 
 	static readonly Rect: BackendConstructor = Rect;
 	static readonly Hex: BackendConstructor = Hex;
 	static readonly Tile: BackendConstructor = Tile;
-	static readonly TileGL: BackendConstructor = TileGL;
-	static readonly Term: BackendConstructor = Term;
+	static readonly TileGL: BackendPrototype = TileGL;
+	static readonly Term: BackendPrototype = Term;
 
-	constructor(options: Partial<DisplayOptions> = {}) {
+	/**
+	 * @param options Display options.
+	 * @param context Optional context used by canvas-based layouts.
+	 * @param contextFactory Creates canvas contexts when one is not supplied and for backend auxiliaries.
+	 */
+	constructor(
+		options: Partial<DisplayOptions> = {},
+		context?: TContext,
+		contextFactory?: CanvasContextFactory<TContext>
+	) {
 		this.options = {...DEFAULT_OPTIONS, ...options};
-		const BackendCtor = BACKENDS[this.options.layout];
-		this.backend = new BackendCtor();
+		this.context = context;
+		this.contextFactory = contextFactory ?? createCanvasContext;
+		this.backend = this.createBackend(this.options.layout);
 		this.scheduledBackend = this.backend;
 		this.backend.setOptions(this.options);
 		this.dirty = true;
@@ -118,8 +141,7 @@ export class Display {
 		const layoutChanged = this.options.layout !== previousLayout;
 		if (layoutChanged) {
 			this.backend.cancelSchedule();
-			const ctor = BACKENDS[this.options.layout];
-			this.backend = new ctor();
+			this.backend = this.createBackend(this.options.layout);
 		}
 
 		this.backend.setOptions(this.options);
@@ -324,6 +346,13 @@ export class Display {
 	private scheduleTick() {
 		this.scheduledBackend = this.backend;
 		this.backend.schedule(this.tick);
+	}
+
+	private createBackend(layout: LayoutType) {
+		return BACKENDS[layout](() => {
+			if (!this.context) { this.context = this.contextFactory(); }
+			return this.context;
+		}, this.contextFactory);
 	}
 
 	/**

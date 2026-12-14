@@ -1,4 +1,6 @@
 export type LayoutType = "hex" | "rect" | "tile" | "tile-gl" | "term";
+/** Creates an auxiliary canvas context; results are validated when used by a display. */
+export type CanvasContextFactory<TContext extends object = object> = () => TContext;
 
 /** DOM-neutral dimensions exposed by a display backend's rendered canvas. */
 export interface DisplayCanvas {

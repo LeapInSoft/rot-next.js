@@ -1,5 +1,5 @@
-import { Canvas } from "@/src/display/canvas.js";
-import { DisplayOptions, DisplayData } from "@/src/display/types.js";
+import { Canvas, requireCanvasContext } from "@/src/display/canvas.js";
+import { CanvasContextFactory, DisplayData, DisplayOptions } from "@/src/display/types.js";
 
 /**
  * @class Rectangular backend
@@ -13,8 +13,8 @@ export class Rect extends Canvas {
 
 	static cache = false;
 
-	constructor() {
-		super();
+	constructor(context: object, contextFactory: CanvasContextFactory) {
+		super(requireCanvasContext(context), contextFactory);
 		this.spacingX = 0;
 		this.spacingY = 0;
 		this.canvasCache = {};
@@ -42,9 +42,8 @@ export class Rect extends Canvas {
 			canvas = this.canvasCache[hash];
 		} else {
 			const b = this.options.border;
-			canvas = document.createElement("canvas");
-			const ctx = canvas.getContext("2d");
-			if (!ctx) { throw new Error("2D canvas context is unavailable"); }
+			const ctx = this.createContext();
+			canvas = ctx.canvas;
 			canvas.width = this.spacingX;
 			canvas.height = this.spacingY;
 			ctx.fillStyle = bg;

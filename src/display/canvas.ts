@@ -1,15 +1,31 @@
 import { Backend } from "@/src/display/backend.js";
-import { DisplayOptions, type DisplayCanvas } from "@/src/display/types.js";
+import { DisplayOptions, type CanvasContextFactory, type DisplayCanvas } from "@/src/display/types.js";
+
+export function requireCanvasContext(context: object): CanvasRenderingContext2D {
+	const canvas = Reflect.get(context, "canvas");
+	const methods = ["clearRect", "fillRect", "fillText", "measureText", "drawImage", "beginPath", "moveTo", "lineTo", "fill"];
+	const properties = ["font", "textAlign", "textBaseline", "fillStyle", "globalCompositeOperation"];
+	const hasCanvas = typeof canvas === "object" && canvas !== null
+		&& typeof Reflect.get(canvas, "width") === "number"
+		&& typeof Reflect.get(canvas, "height") === "number"
+		&& typeof Reflect.get(canvas, "getBoundingClientRect") === "function";
+	const hasContextApi = methods.every(method => typeof Reflect.get(context, method) === "function")
+		&& properties.every(property => property in context);
+	if (!hasCanvas || !hasContextApi) { throw new Error("A 2D canvas context is required"); }
+	return context as CanvasRenderingContext2D;
+}
 
 export abstract class Canvas extends Backend {
-	ctx: CanvasRenderingContext2D;
+	readonly ctx: CanvasRenderingContext2D;
 	private animationFrame: number | null = null;
 
-	constructor() {
+	constructor(context: CanvasRenderingContext2D, protected readonly contextFactory: CanvasContextFactory) {
 		super();
-		const context = document.createElement("canvas").getContext("2d");
-		if (!context) { throw new Error("2D canvas context is unavailable"); }
 		this.ctx = context;
+	}
+
+	protected createContext() {
+		return requireCanvasContext(this.contextFactory());
 	}
 
 	schedule(cb: () => void) { this.animationFrame = requestAnimationFrame(cb); }
