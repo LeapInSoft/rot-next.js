@@ -49,21 +49,27 @@
   },
   "scripts": {
     "clean": "node scripts/clean.cjs",
+
     "build": "npm run typecheck && npm run bundle && npm run addons:build && npm run docs",
+    "bundle": "rollup --config rollup.config.mjs",
+    "addons:build": "tsc --project tsconfig.addons.json",
+    "build:examples": "npm run typecheck && npm run examples:bundle",
+    "examples:bundle": "rollup --config examples/bundled-modules/rollup.config.mjs",
+    "docs": "typedoc --out doc --readme none --excludePrivate --excludeProtected --validation.invalidLink --name \"rot-next.js\" src/index.ts",
+
     "typecheck": "tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
     "typecheck:tests": "tsc --project tsconfig.tests.json",
-    "typecheck:consumer": "npm run typecheck && npm run addons:build && tsc --project tests/types/tsconfig.json --noEmit && tsc --project tests/types/display-tsconfig.json --noEmit",
+    "typecheck:consumer": "npm run typecheck && npm run addons:build && npm run typecheck:consumer:check",
+    "typecheck:consumer:check": "tsc --project tests/types/tsconfig.json --noEmit && tsc --project tests/types/display-tsconfig.json --noEmit",
     "lint": "eslint src tests addons",
-    "bundle": "rollup --config rollup.config.mjs",
-    "docs": "typedoc --out doc --readme none --excludePrivate --excludeProtected --validation.invalidLink --name \"rot-next.js\" src/index.ts",
-    "prepack": "npm run build",
-    "test:prepare": "npm run clean && npm run typecheck && npm run bundle && npm run addons:build && npm run examples:bundle",
+
+    "test:prepare": "npm run typecheck && npm run bundle && npm run addons:build && npm run examples:bundle",
     "pretest": "npm run test:prepare",
-    "test": "npm run typecheck:tests && npm run typecheck:consumer && vitest run",
+    "test": "npm run typecheck:tests && npm run typecheck:consumer:check && vitest run",
     "test:examples": "npm run test:prepare && vitest run tests/exemples",
-    "build:examples": "npm run typecheck && rollup --config examples/bundled-modules/rollup.config.mjs",
-    "addons:build": "tsc --project tsconfig.addons.json",
-    "examples:serve": "http-server . -p 8080 -c-1"
+
+    "examples:serve": "http-server . -p 8080 -c-1",
+    "prepack": "npm run build"
   },
   "repository": {
     "type": "git",
