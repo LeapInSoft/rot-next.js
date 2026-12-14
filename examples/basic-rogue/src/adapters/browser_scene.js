@@ -1,50 +1,9 @@
-import {Display} from '../../../../lib/index.js';
-import {gameActionForKey} from './keyboard_controls.js';
 
-const displayOptions = {width: 38, height: 17};
+
 const mapOptions = {width: 11, height: 9, top: 1};
 
-export function createBrowserScene({entities, positions, events, messages, stateStore, act}) {
-	const display = new Display(displayOptions);
-	document.body.appendChild(display.getContainer());
 
-	const drawScene = draw(display, entities, positions, messages);
-	events.subscribe('message', event => {
-		messages.append(event.message);
-	});
-	events.subscribe('updated', ({state}) => {
-		drawScene(state);
-	});
-
-	const handleKeyDown = event => {
-		// side-effect: translate keyboard input into a game action.
-		const action = gameActionForKey(event.key, stateStore.getState().player.inventory);
-		if (action) {
-			event.preventDefault();
-			act(action);
-		}
-	};
-	document.addEventListener('keydown', handleKeyDown);
-
-	messages.append('Find the goblin. Move with the arrow keys.');
-	drawScene(stateStore.getState());
-
-	return {
-		display,
-		entities,
-		positions,
-		events,
-		messages,
-		getState: () => stateStore.getState(),
-		act,
-		destroy() {
-			document.removeEventListener('keydown', handleKeyDown);
-			display.getContainer().remove();
-		},
-	};
-}
-
-function draw(display, entities, positions, messages) {
+export function draw(display, entities, positions, messages) {
 	return state => {
 		for (let x = 0; x < mapOptions.width; x++) {
 			for (let y = 0; y < mapOptions.height; y++) {
