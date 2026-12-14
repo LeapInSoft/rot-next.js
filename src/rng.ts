@@ -4,10 +4,22 @@
  */
 
 const FRAC = 2.3283064365386963e-10; // 2^-32
+const UINT32_RANGE = 0x100000000;
 
-/** The minimal random operation required by consumers that need randomness. */
+/** Operations supported by all random number generators. */
 export interface RandomSource {
+	getSeed(): number;
+	setSeed(seed: number): this;
 	getUniform(): number;
+	getUniformInt(lowerBound: number, upperBound: number): number;
+	getNormal(mean?: number, stddev?: number): number;
+	getPercentage(): number;
+	getItem<T>(array: readonly T[]): T | null;
+	shuffle<T>(array: readonly T[]): T[];
+	getWeightedValue(data: Record<string, number>): string | undefined;
+	chance(p: number): boolean;
+	range(min: number, max: number): number;
+	fork(): RandomSource;
 }
 
 class RandomNumberGenerator implements RandomSource {
@@ -90,7 +102,7 @@ class RandomNumberGenerator implements RandomSource {
 	/**
 	 * @returns Randomly picked item, null when length=0
 	 */
-	getItem<T>(array: T[]) {
+	getItem<T>(array: readonly T[]) {
 		if (!array.length) { return null; }
 		return array[Math.floor(this.getUniform() * array.length)];
 	}
@@ -98,7 +110,7 @@ class RandomNumberGenerator implements RandomSource {
 	/**
 	 * @returns New array with randomized items
 	 */
-	shuffle<T>(array: T[]) {
+	shuffle<T>(array: readonly T[]) {
 		const result = array.slice();
 
 		for (let i = result.length - 1; i > 0; i--) {
@@ -131,6 +143,22 @@ class RandomNumberGenerator implements RandomSource {
 		// If by some floating-point annoyance we have
 		// random >= total, just return the last id.
 		return ids[ids.length - 1];
+	}
+
+	/** True with probability p. */
+	chance(p: number) {
+		return this.getUniform() < p;
+	}
+
+	/** Float in [min, max). */
+	range(min: number, max: number) {
+		return min + this.getUniform() * (max - min);
+	}
+
+	/** Fresh seed derived from this RNG to split independent streams. */
+	fork() {
+		const seed = Math.floor(this.getUniform() * (UINT32_RANGE - 1)) + 1;
+		return createRNG(seed);
 	}
 
 	/**
