@@ -5,7 +5,7 @@ import { TypedEventBus } from 'rot-next.js/addons/pubsub/event_bus.js';
 import { TextBuffer } from 'rot-next.js/addons/text/text_buffer.js';
 import { createInitialGameState, transitionGame } from './application/game_service.js';
 import { gameActionForKey } from './adapters/keyboard_controls.js';
-import { draw } from './adapters/browser_scene.js';
+import { createSceneRenderer } from './adapters/browser_scene.js';
 import type { GameState, GameAction } from './domain/types.js';
 
 interface MessageEvent {
@@ -56,7 +56,7 @@ export function createBasicAddonScene({ initialState = createInitialGameState() 
 	const container = display.getContainer() as unknown as HTMLElement;
 	document.body.appendChild(container);
 
-	const drawScene = draw(display, entities, positions, messages);
+	const drawScene = createSceneRenderer(display, entities, positions, messages);
 	events.subscribe('message', event => {
 		if (event.type === 'message') {
 			messages.append(event.message);
