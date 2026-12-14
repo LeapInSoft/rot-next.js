@@ -34,17 +34,15 @@ export type ItemInteractionResult<Context, Event, Effect, Failure> =
 	| UnsupportedItemInteraction<Context>
 	| FailedItemInteraction<Context, Failure>;
 
-export interface ItemInteractionHandler<
+export type ItemInteractionHandler<
 	ItemType extends Item,
 	Context,
 	Action,
 	Event,
 	Effect,
 	Failure,
-> {
-	(
+> = (
 		item: ItemType,
 		context: Context,
 		action: Action,
-	): ItemInteractionResult<Context, Event, Effect, Failure>;
-}
+	) => ItemInteractionResult<Context, Event, Effect, Failure>;

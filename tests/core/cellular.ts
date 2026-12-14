@@ -176,7 +176,7 @@ describe('Map.Cellular', () => {
 		map.set(4, 1, 0);
 
 		const carved = new Set<string>();
-		const segments: Array<[[number, number], [number, number]]> = [];
+		const segments: [[number, number], [number, number]][] = [];
 		map.connect((x, y, value) => {
 			if (value === 0) { carved.add(`${x},${y}`); }
 		}, 0, (from, to) => segments.push([from, to]));

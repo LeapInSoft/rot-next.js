@@ -8,5 +8,9 @@ export default defineConfig({
 		"tests/**/*.ts",
 		"addons/**/*.ts"
 	],
-	extends: [js.configs.recommended, tseslint.configs.recommended]
+	extends: [
+		js.configs.recommended,
+		tseslint.configs.strict,
+		tseslint.configs.stylistic,
+	]
 });

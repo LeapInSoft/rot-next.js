@@ -30,8 +30,8 @@ export class RecursiveShadowcasting extends FOV {
 		const report = this.getCallback(x, y, R, callback);
 		//You can always see your own tile
 		report(x, y, 0, 1);
-		for(let i = 0; i < OCTANTS.length; i++) {
-			this.renderOctant(x, y, OCTANTS[i], R, report);
+		for (const octant of OCTANTS) {
+			this.renderOctant(x, y, octant, R, report);
 		}
 	}
 

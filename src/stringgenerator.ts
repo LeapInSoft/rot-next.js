@@ -26,8 +26,8 @@ export class StringGenerator {
 	boundary: string;
 	suffix: string;
 	prefix: string[];
-	priorValues: { [key:string]: number };
-	data: { [key:string]: Events };
+	priorValues: Record<string, number>;
+	data: Record<string, Events>;
 
 	constructor(options: Partial<Options>) {
 		this.options = {
@@ -83,8 +83,8 @@ export class StringGenerator {
 	observe(string: string) {
 		let tokens = this.split(string);
 
-		for (let i=0; i<tokens.length; i++) {
-			this.priorValues[tokens[i]] = this.options.prior;
+		for (const token of tokens) {
+			this.priorValues[token] = this.options.prior;
 		}
 
 		tokens = this.prefix.concat(tokens).concat(this.suffix); /* add boundary symbols */

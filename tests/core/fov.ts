@@ -256,8 +256,8 @@ describe("FOV", function() {
 				it("should reject invalid directions for partial views", function() {
 					const fov = new ROT.FOV.RecursiveShadowcasting(() => true);
 
-					expect(() => fov.compute90(0, 0, 2, 8, () => {})).toThrow(RangeError);
-					expect(() => fov.compute180(0, 0, 2, -1, () => {})).toThrow(RangeError);
+					expect(() => fov.compute90(0, 0, 2, 8, () => undefined)).toThrow(RangeError);
+					expect(() => fov.compute180(0, 0, 2, -1, () => undefined)).toThrow(RangeError);
 				});
 			});
 			describe("180-degree view", function () {

@@ -142,8 +142,7 @@ export class Uniform extends Dungeon {
 
 			/* dig rooms into a clear map */
 			this.map = this.fillMap(1);
-			for (let i=0;i<this.rooms.length;i++) { 
-				const room = this.rooms[i];
+			for (const room of this.rooms) {
 				room.clearDoors();
 				room.create(this.digCallback); 
 			}
@@ -185,16 +184,15 @@ export class Uniform extends Dungeon {
 		const center = room.getCenter();
 		let result = null;
 		
-		for (let i=0;i<rooms.length;i++) {
-			const r = rooms[i];
-			const c = r.getCenter();
+		for (const candidate of rooms) {
+			const c = candidate.getCenter();
 			const dx = c[0]-center[0];
 			const dy = c[1]-center[1];
 			const d = dx*dx+dy*dy;
 			
 			if (d < dist) {
 				dist = d;
-				result = r;
+				result = candidate;
 			}
 		}
 		

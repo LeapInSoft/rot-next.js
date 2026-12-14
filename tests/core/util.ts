@@ -2,7 +2,7 @@ import * as ROT from "@/src";
 import { describe, expect, it } from "vitest";
 
 describe("Util", function() {
-	const format = ROT.Util.format as typeof ROT.Util.format & {map: {[key:string]: string}};
+	const format = ROT.Util.format as typeof ROT.Util.format & {map: Record<string, string>};
 	describe("String", function() {
 		describe("capitalize", function() {
 			it("should capitalize first letter", function() {

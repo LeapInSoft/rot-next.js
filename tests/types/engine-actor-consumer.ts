@@ -6,12 +6,12 @@ interface SpeedTurnActor extends EngineActor {
 }
 
 const synchronousActor: EngineActor = {
-	act() {},
+	act() { return undefined; },
 };
 const addonActor: TurnActor = synchronousActor;
 
 const asynchronousActor: EngineActor = {
-	async act() {},
+	async act() { return undefined; },
 };
 
 const scheduler = new Scheduler.Simple<EngineActor>();
@@ -21,7 +21,7 @@ new Engine(scheduler);
 
 const speedActor: SpeedTurnActor = {
 	getSpeed: () => 100,
-	act() {},
+	act() { return undefined; },
 };
 const speedScheduler = new Scheduler.Speed<SpeedTurnActor>();
 speedScheduler.add(speedActor, true);

@@ -19,7 +19,7 @@ export function capitalize(string: string) {
 }
 
 interface HasMap {
-	map: {[key:string]: string};
+	map: Record<string, string>;
 }
 
 /**

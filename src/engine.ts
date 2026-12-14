@@ -2,7 +2,7 @@ import { Scheduler } from "@/src/scheduler/scheduler.js";
 
 /** An object the engine can invoke for one synchronous or asynchronous action. */
 export interface EngineActor {
-	act(): void | PromiseLike<unknown>;
+	act(): unknown;
 }
 
 /** Minimal scheduler contract consumed by the engine. */

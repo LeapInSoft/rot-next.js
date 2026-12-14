@@ -60,7 +60,7 @@ export interface DisplayOptions {
 	bg: string;
 	tileWidth: number;
 	tileHeight: number;
-	tileMap: { [key: string]: [number, number] };
+	tileMap: Record<string, [number, number]>;
 	tileSet: DisplayTileSet | null;
 	tileColorize: boolean;
 }

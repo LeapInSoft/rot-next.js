@@ -24,8 +24,7 @@ export function measure(str: string, maxWidth: number) {
 	const tokens = tokenize(str, maxWidth);
 	let lineWidth = 0;
 
-	for (let i=0;i<tokens.length;i++) {
-		const token = tokens[i];
+	for (const token of tokens) {
 		switch (token.type) {
 			case TYPE_TEXT:
 				lineWidth += token.value?.length ?? 0;
@@ -160,8 +159,7 @@ function breakLines(tokens: TextToken[], maxWidth: number) {
 
 	/* remove trailing space from text tokens before newlines */
 	let lastTextToken = null;
-	for (let i=0;i<tokens.length;i++) {
-		const token = tokens[i];
+	for (const token of tokens) {
 		switch (token.type) {
 			case TYPE_TEXT: lastTextToken = token; break;
 			case TYPE_NEWLINE: 

@@ -8,7 +8,7 @@ import { DisplayOptions, DisplayData } from "@/src/display/types.js";
 export class Rect extends Canvas {
 	spacingX: number;
 	spacingY: number;
-	canvasCache: {[key:string]: HTMLCanvasElement};
+	canvasCache: Record<string, HTMLCanvasElement>;
 	options!: DisplayOptions;
 
 	static cache = false;

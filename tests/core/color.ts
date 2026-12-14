@@ -189,8 +189,8 @@ describe("Color", function() {
 		it("should round converted values", function() {
 			const hsl: Color = [0.5, 0, 0.3];
 			const rgb = ROT.Color.hsl2rgb(hsl);
-			for (let i=0;i<rgb.length;i++) {
-				expect(Math.round(rgb[i])).toEqual(rgb[i]);
+			for (const channel of rgb) {
+				expect(Math.round(channel)).toEqual(channel);
 			}
 		});
 	});

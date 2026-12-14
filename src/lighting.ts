@@ -4,22 +4,14 @@ import {add_ as addColor, fromString} from './color.js';
 type LightColor = [number, number, number];
 
 /** Callback to retrieve cell reflectivity (0..1) */
-interface ReflectivityCallback {
-	(x: number, y: number): number;
-}
+type ReflectivityCallback = (x: number, y: number) => number;
 
 /** Will be called for every lit cell */
-interface LightingCallback {
-	(x: number, y: number, color: LightColor): void;
-}
+type LightingCallback = (x: number, y: number, color: LightColor) => void;
 
-interface LightingMap {
-	[key: string]: LightColor;
-}
+type LightingMap = Record<string, LightColor>;
 
-interface NumberMap {
-	[key: string]: number;
-}
+type NumberMap = Record<string, number>;
 
 interface Options {
 	/** Number of passes. 1 equals to simple FOV of all light sources, >1 means a *highly simplified* radiosity-like algorithm. Default = 1 */
@@ -42,7 +34,7 @@ export class Lighting {
 	private fov?: FOV;
 	private lights: LightingMap = {};
 	private reflectivityCache: NumberMap = {};
-	private fovCache: {[sourceKey: string]: NumberMap} = {};
+	private fovCache: Record<string, NumberMap> = {};
 
 	constructor(private readonly reflectivityCallback: ReflectivityCallback, options: Partial<Options> = {}) {
 		this.setOptions(options);
@@ -99,7 +91,7 @@ export class Lighting {
 		if (color) {
 			this.lights[key] = typeof color === 'string' ? fromString(color) : color;
 		} else {
-			delete this.lights[key];
+			Reflect.deleteProperty(this.lights, key);
 		}
 		return this;
 	}

@@ -28,9 +28,9 @@ export class Digger extends Dungeon {
 	options: Options;
 	featureAttempts: number;
 	map: number[][];
-	walls: { [key:string]: number };
+	walls: Record<string, number>;
 	dug: number;
-	features: { [key:string]: number };
+	features: Record<string, number>;
 
 	constructor(width: number, height: number, options: Partial<Options> = {}) {
 		super(width, height);
@@ -178,7 +178,7 @@ export class Digger extends Dungeon {
 		
 		const id = RNG.getItem(arr.sort()); // sort to make the order deterministic
 		if (id === null) { return null; }
-		delete this.walls[id];
+		Reflect.deleteProperty(this.walls, id);
 
 		return id;
 	}
@@ -211,14 +211,13 @@ export class Digger extends Dungeon {
 	removeSurroundingWalls(cx: number, cy: number) {
 		const deltas = DIRS[4];
 
-		for (let i=0;i<deltas.length;i++) {
-			const delta = deltas[i];
+		for (const delta of deltas) {
 			let x = cx + delta[0];
 			let y = cy + delta[1];
-			delete this.walls[x+","+y];
+			Reflect.deleteProperty(this.walls, x+","+y);
 			x = cx + 2*delta[0];
 			y = cy + 2*delta[1];
-			delete this.walls[x+","+y];
+			Reflect.deleteProperty(this.walls, x+","+y);
 		}
 	}
 
@@ -231,8 +230,7 @@ export class Digger extends Dungeon {
 		let result = null;
 		const deltas = DIRS[4];
 		
-		for (let i=0;i<deltas.length;i++) {
-			const delta = deltas[i];
+		for (const delta of deltas) {
 			const x = cx + delta[0];
 			const y = cy + delta[1];
 			
@@ -256,8 +254,7 @@ export class Digger extends Dungeon {
 		function isWallCallback(x: number, y: number) {
 			return (data[x][y] === 1);
 		};
-		for (let i = 0; i < this.rooms.length; i++ ) {
-			const room = this.rooms[i];
+		for (const room of this.rooms) {
 			room.clearDoors();
 			room.addDoors(isWallCallback);
 		}

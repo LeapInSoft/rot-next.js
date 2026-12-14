@@ -65,7 +65,7 @@ describe('Map.Rogue', () => {
 	});
 
 	it('does not log during map generation', () => {
-		const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+		const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
 
 		try {
 			RNG.setSeed(789);

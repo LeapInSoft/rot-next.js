@@ -15,8 +15,8 @@ export interface FeatureConstructor {
 	createRandomAt: (x: number, y: number, dx: number, dy: number, options: FeatureOptions) => Feature;
 }
 
-interface DigCallback { (x: number, y: number, value: number): void; }
-interface TestPositionCallback { (x: number, y: number): boolean; }
+type DigCallback = (x: number, y: number, value: number) => void;
+type TestPositionCallback = (x: number, y: number) => boolean;
 
 /**
  * @class Dungeon feature; has own .create() method
@@ -41,7 +41,7 @@ export class Room extends Feature {
 	y1: number;
 	x2: number;
 	y2: number;
-	doors: { [key:string]: number };
+	doors: Record<string, number>;
 
 	constructor(x1: number, y1: number, x2: number, y2: number, doorX?: number, doorY?: number) {
 		super();

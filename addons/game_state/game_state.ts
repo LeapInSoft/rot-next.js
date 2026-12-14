@@ -31,12 +31,10 @@ export interface FailedStateTransition<Failure> {
  * A pure handler over consumer-owned state and action types. Implementations
  * must not mutate either input.
  */
-export interface StateTransition<State, Action, Event, Effect, Failure> {
-	(
+export type StateTransition<State, Action, Event, Effect, Failure> = (
 		state: State,
 		action: Action,
-	): StateTransitionDecision<State, Event, Effect, Failure>;
-}
+	) => StateTransitionDecision<State, Event, Effect, Failure>;
 
 /** The outcome of composing transitions, including unchanged state on decline or failure. */
 export type StateCompositionResult<State, Event, Effect, Failure> =

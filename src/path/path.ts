@@ -59,8 +59,7 @@ export abstract class Path {
 
 	getNeighbors(cx: number, cy: number) {
 		const result = [];
-		for (let i=0;i<this.dirs.length;i++) {
-			const dir = this.dirs[i];
+		for (const dir of this.dirs) {
 			const x = cx + dir[0];
 			const y = cy + dir[1];
 			

@@ -38,9 +38,9 @@ export function	fromString(str: string): Color {
  */
 export function add(color1: Color, ...colors: Color[]): Color {
 	const result: Color = [color1[0], color1[1], color1[2]];
-	for (let i=0;i<3;i++) {
-		for (let j=0;j<colors.length;j++) {
-			result[i] += colors[j][i];
+	for (const [i] of result.entries()) {
+		for (const color of colors) {
+			result[i] += color[i];
 		}
 	}
 	return result;
@@ -50,9 +50,9 @@ export function add(color1: Color, ...colors: Color[]): Color {
  * Add two or more colors, MODIFIES FIRST ARGUMENT
  */
 export function add_(color1: Color, ...colors: Color[]): Color {
-	for (let i=0;i<3;i++) {
-		for (let j=0;j<colors.length;j++) {
-			color1[i] += colors[j][i];
+	for (const [i] of color1.entries()) {
+		for (const color of colors) {
+			color1[i] += color[i];
 		}
 	}
 	return color1;
@@ -63,9 +63,9 @@ export function add_(color1: Color, ...colors: Color[]): Color {
  */
 export function multiply(color1: Color, ...colors: Color[]): Color {
 	const result: Color = [color1[0], color1[1], color1[2]];
-	for (let i=0;i<3;i++) {
-		for (let j=0;j<colors.length;j++) {
-			result[i] *= colors[j][i] / 255;
+	for (const [i] of result.entries()) {
+		for (const color of colors) {
+			result[i] *= color[i] / 255;
 		}
 		result[i] = Math.round(result[i]);
 	}
@@ -76,9 +76,9 @@ export function multiply(color1: Color, ...colors: Color[]): Color {
  * Multiply (mix) two or more colors, MODIFIES FIRST ARGUMENT
  */
 export function multiply_(color1: Color, ...colors: Color[]): Color {
-	for (let i=0;i<3;i++) {
-		for (let j=0;j<colors.length;j++) {
-			color1[i] *= colors[j][i] / 255;
+	for (const [i] of color1.entries()) {
+		for (const color of colors) {
+			color1[i] *= color[i] / 255;
 		}
 		color1[i] = Math.round(color1[i]);
 	}

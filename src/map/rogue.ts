@@ -344,7 +344,6 @@ export class Rogue extends Map {
 		const cw = this.options.cellWidth;
 		const ch = this.options.cellHeight;
 		let room;
-		let connection;
 		let otherRoom;
 		let wall;
 		let otherWall;
@@ -353,10 +352,7 @@ export class Rogue extends Map {
 			for (let j = 0; j < ch; j++) {
 				room = this.rooms[i][j];
 
-				for (let k = 0; k < room["connections"].length; k++) {
-
-					connection = room["connections"][k];
-
+				for (const connection of room["connections"]) {
 					otherRoom = this.rooms[connection[0]][connection[1]];
 
 					// figure out what wall our corridor will start one.

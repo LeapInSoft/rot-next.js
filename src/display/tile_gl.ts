@@ -15,7 +15,7 @@ type LoadableDisplayTileSet = Extract<DisplayTileSet, { complete: boolean }> & {
 export class TileGL extends Backend {
 	gl!: WebGLRenderingContext;
 	program!: WebGLProgram;
-	uniforms: {[key:string]: WebGLUniformLocation | null};
+	uniforms: Record<string, WebGLUniformLocation | null>;
 	private texture: WebGLTexture | null = null;
 	private tileSet: DisplayOptions["tileSet"] | undefined;
 	private tileSetLoadListener: { tileSet: LoadableDisplayTileSet; listener: () => void } | null = null;
@@ -318,7 +318,7 @@ function createTexture(gl: WebGLRenderingContext, data: TexImageSource) {
 }
 
 type GLColor = [number, number, number, number];
-const colorCache: {[key:string]: GLColor} = {};
+const colorCache: Record<string, GLColor> = {};
 
 function parseColor(color: string) {
 	if (!(color in colorCache)) {

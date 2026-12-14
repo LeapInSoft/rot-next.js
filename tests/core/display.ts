@@ -491,7 +491,7 @@ describe("Display", function() {
 				});
 				const backend = new Tile();
 				backend.setOptions(display.getOptions());
-				vi.spyOn(backend.ctx, "drawImage").mockImplementation(() => {});
+				vi.spyOn(backend.ctx, "drawImage").mockImplementation(() => undefined);
 				backend.draw([0, 0, chars, "#ff0000", "#0000ff"], true);
 				const context = backend.colorCanvas.getContext("2d") as CanvasRenderingContext2D;
 				return Array.from(context.getImageData(0, 0, 1, 1).data);

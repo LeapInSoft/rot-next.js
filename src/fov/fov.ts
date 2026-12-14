@@ -1,8 +1,8 @@
 import { DIRS } from "@/src/constants.js";
 
-export interface LightPassesCallback { (x: number, y: number): boolean };
+export type LightPassesCallback = (x: number, y: number) => boolean;
 
-export interface VisibilityCallback { (x: number, y: number, r: number, visibility: number): void };
+export type VisibilityCallback = (x: number, y: number, r: number, visibility: number) => void;
 
 export interface Options {
 	topology: 4 | 6 | 8
@@ -76,11 +76,11 @@ export abstract class FOV {
 		let y = cy + startOffset[1]*r;
 
 		/* circle */
-		for (let i=0;i<dirs.length;i++) {
+		for (const direction of dirs) {
 			for (let j=0;j<r*countFactor;j++) {
 				result.push([x, y]);
-				x += dirs[i][0];
-				y += dirs[i][1];
+				x += direction[0];
+				y += direction[1];
 
 			}
 		}

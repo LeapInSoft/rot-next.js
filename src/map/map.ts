@@ -1,6 +1,6 @@
 import { DEFAULT_WIDTH, DEFAULT_HEIGHT } from '@/src/constants.js';
 
-export interface CreateCallback { (x: number, y: number, contents: number): void; }
+export type CreateCallback = (x: number, y: number, contents: number) => void;
 
 export abstract class Map {
 	width: number;

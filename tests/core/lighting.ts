@@ -34,7 +34,7 @@ describe("Lighting", function() {
 		const lighting = new ROT.Lighting(() => 0);
 		lighting.setLight(0, 0, [100, 100, 100]);
 
-		expect(() => lighting.compute(() => {})).toThrow('FOV algorithm must be set before computing lighting');
+		expect(() => lighting.compute(() => undefined)).toThrow('FOV algorithm must be set before computing lighting');
 	});
 
 	it("adds light from multiple sources at overlapping cells", function() {

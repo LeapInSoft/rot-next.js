@@ -93,8 +93,7 @@ describe("Map.Dungeon", function() {
 			});
 
 			it("all rooms should have at least one door", function() {
-				for (let i=0;i<rooms.length;i++) {
-					const room = rooms[i];
+				for (const room of rooms) {
 					let doorCount = 0;
 					room.create(function(x: number, y: number, value: number) {
 						if (value == 2) { doorCount++ }
@@ -104,8 +103,7 @@ describe("Map.Dungeon", function() {
 			});
 
 			it("all rooms should have at least one wall", function() {
-				for (let i=0;i<rooms.length;i++) {
-					const room = rooms[i];
+				for (const room of rooms) {
 					let wallCount = 0;
 					room.create(function(x: number, y: number, value: number) {
 						if (value == 1) { wallCount++ }
@@ -115,8 +113,7 @@ describe("Map.Dungeon", function() {
 			});
 
 			it("all rooms should have at least one empty cell", function() {
-				for (let i=0;i<rooms.length;i++) {
-					const room = rooms[i];
+				for (const room of rooms) {
 					let emptyCount = 0;
 					room.create(function(x: number, y: number, value: number) {
 						if (value == 0) { emptyCount++ }
@@ -130,8 +127,7 @@ describe("Map.Dungeon", function() {
 			});
 
 			it("all corridors should have at least one empty cell", function() {
-				for (let i=0;i<corridors.length;i++) {
-					const corridor = corridors[i];
+				for (const corridor of corridors) {
 					let emptyCount = 0;
 					corridor.create(function(x: number, y: number, value: number) {
 						if (value == 0) { emptyCount++ }

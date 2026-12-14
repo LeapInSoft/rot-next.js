@@ -15,7 +15,7 @@ interface Item {
  */
 export class AStar extends Path {
 	todo: Item[];
-	done: {[key:string]: Item};
+	done: Record<string, Item>;
 	fromX!: number;
 	fromY!: number;
 
@@ -47,8 +47,7 @@ export class AStar extends Path {
 
 			const neighbors = this.getNeighbors(item.x, item.y);
 
-			for (let i=0;i<neighbors.length;i++) {
-				const neighbor = neighbors[i];
+			for (const neighbor of neighbors) {
 				const x = neighbor[0];
 				const y = neighbor[1];
 				const id = x+","+y;

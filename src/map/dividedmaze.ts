@@ -102,11 +102,10 @@ export class DividedMaze extends Map {
 		}
 			
 		const solid = RNG.getItem(walls);
-		for (let i=0;i<walls.length;i++) {
-			const w = walls[i];
-			if (w === solid) { continue; }
+		for (const wall of walls) {
+			if (wall === solid) { continue; }
 			
-			const hole = RNG.getItem(w);
+			const hole = RNG.getItem(wall);
 			if (!hole) { continue; }
 			this.map[hole[0]][hole[1]] = 0;
 		}

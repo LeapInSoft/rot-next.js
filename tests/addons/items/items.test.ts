@@ -16,8 +16,8 @@ interface QuestState {
 }
 
 type QuestAction = {readonly type: 'attune'} | {readonly type: 'inspect'};
-type QuestEvent = {readonly type: 'relic-attuned'; readonly relicId: string};
-type QuestEffect = {readonly type: 'unlock-door'; readonly doorId: string};
+interface QuestEvent {readonly type: 'relic-attuned'; readonly relicId: string}
+interface QuestEffect {readonly type: 'unlock-door'; readonly doorId: string}
 type QuestFailure = 'uncharged';
 
 const relic: RelicItem = {

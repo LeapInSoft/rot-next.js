@@ -139,7 +139,7 @@ describe('TileGL backend', () => {
 		vi.mocked(gl.createTexture)
 			.mockReturnValueOnce(firstTexture)
 			.mockReturnValueOnce(secondTexture);
-		vi.spyOn(backend, 'updateSize').mockImplementation(() => {});
+		vi.spyOn(backend, 'updateSize').mockImplementation(() => undefined);
 		const firstTileSet = { complete: true } as HTMLImageElement;
 		const secondTileSet = { complete: true } as HTMLImageElement;
 
@@ -156,8 +156,8 @@ describe('TileGL backend', () => {
 
 	it('registers only one load listener for an unchanged pending tile set', () => {
 		const { backend } = createBackend();
-		vi.spyOn(backend, 'updateSize').mockImplementation(() => {});
-		vi.spyOn(backend, 'updateTexture').mockImplementation(() => {});
+		vi.spyOn(backend, 'updateSize').mockImplementation(() => undefined);
+		vi.spyOn(backend, 'updateTexture').mockImplementation(() => undefined);
 		const tileSet = {
 			complete: false,
 			addEventListener: vi.fn(),

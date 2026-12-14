@@ -13,7 +13,7 @@ interface Item {
  * @see ROT.Path
  */
 export class Dijkstra extends Path {
-	private readonly computed: {[key: string]: Item} = {};
+	private readonly computed: Record<string, Item> = {};
 	private readonly todo: Item[] = [];
 
 	constructor(toX: number, toY: number, passableCallback: PassableCallback, options: Partial<Options> = {}) {

@@ -10,10 +10,10 @@ interface Options {
 	topology: 4 | 6 | 8;
 }
 
-interface ConnectionCallback { (from: Point, to: Point): void; }
+type ConnectionCallback = (from: Point, to: Point) => void;
 
 type Point = [number, number];
-interface PointMap { [pointKey: string]: Point; }
+type PointMap = Record<string, Point>;
 
 /**
  * @class Cellular automaton map generator
@@ -149,7 +149,7 @@ export class Cellular extends Map {
 		const key = this.pointKey(start);
 		const connected: PointMap = {};
 		connected[key] = start;
-		delete notConnected[key];
+		Reflect.deleteProperty(notConnected, key);
 
 		// find what's connected to the starting point
 		this.findConnected(connected, notConnected, [start], false, value);
@@ -173,7 +173,7 @@ export class Cellular extends Map {
 			for (const [key, point] of Object.entries(local)) {
 				this.cells[point[0]][point[1]] = value;
 				connected[key] = point;
-				delete notConnected[key];
+				Reflect.deleteProperty(notConnected, key);
 			}
 		}
 
@@ -246,7 +246,7 @@ export class Cellular extends Map {
 				const key = this.pointKey(test);
 				if (!Object.prototype.hasOwnProperty.call(connected, key) && this.freeSpace(test[0], test[1], value)) {
 					connected[key] = test;
-					if (!keepNotConnected) { delete notConnected[key]; }
+					if (!keepNotConnected) { Reflect.deleteProperty(notConnected, key); }
 					stack.push(test);
 				}
 			});
@@ -270,7 +270,7 @@ export class Cellular extends Map {
 			const point: Point = [xx, a[1]];
 			const pointKey = this.pointKey(point);
 			connected[pointKey] = point;
-			delete notConnected[pointKey];
+			Reflect.deleteProperty(notConnected, pointKey);
 		}
 		if (connectionCallback && a[0] < b[0]) {
 			connectionCallback(a, [b[0], a[1]]);
@@ -291,7 +291,7 @@ export class Cellular extends Map {
 			const point: Point = [x, yy];
 			const pointKey = this.pointKey(point);
 			connected[pointKey] = point;
-			delete notConnected[pointKey];
+			Reflect.deleteProperty(notConnected, pointKey);
 		}
 		if (connectionCallback && a[1] < b[1]) { connectionCallback([x, a[1]], [x, b[1]]); }
 	}
@@ -336,7 +336,7 @@ export class Cellular extends Map {
 			const point: Point = [xx, yy];
 			const pointKey = this.pointKey(point);
 			connected[pointKey] = point;
-			delete notConnected[pointKey];
+			Reflect.deleteProperty(notConnected, pointKey);
 		}
 
 		if (connectionCallback) { connectionCallback(from, to); }

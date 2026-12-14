@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 describe('Display rendering', () => {
 	it('uses default colors when drawing without explicit colors', () => {
-		const schedule = vi.spyOn(ROT.Display.Rect.prototype, 'schedule').mockImplementation(() => {});
+		const schedule = vi.spyOn(ROT.Display.Rect.prototype, 'schedule').mockImplementation(() => undefined);
 		const draw = vi.spyOn(ROT.Display.Rect.prototype, 'draw');
 		const display = new ROT.Display({ width: 3, height: 2, fg: '#fff', bg: '#000' });
 
@@ -21,7 +21,7 @@ describe('Display rendering', () => {
 	});
 
 	it('renders cells on the initial frame and redraws an overlaid cell', () => {
-		const schedule = vi.spyOn(ROT.Display.Rect.prototype, 'schedule').mockImplementation(() => {});
+		const schedule = vi.spyOn(ROT.Display.Rect.prototype, 'schedule').mockImplementation(() => undefined);
 		const draw = vi.spyOn(ROT.Display.Rect.prototype, 'draw');
 		const display = new ROT.Display({ width: 3, height: 2 });
 
@@ -42,7 +42,7 @@ describe('Display rendering', () => {
 	});
 
 	it('clears and redraws all stored cells after clearing the display', () => {
-		const schedule = vi.spyOn(ROT.Display.Rect.prototype, 'schedule').mockImplementation(() => {});
+		const schedule = vi.spyOn(ROT.Display.Rect.prototype, 'schedule').mockImplementation(() => undefined);
 		const clear = vi.spyOn(ROT.Display.Rect.prototype, 'clear');
 		const draw = vi.spyOn(ROT.Display.Rect.prototype, 'draw');
 		const display = new ROT.Display({ width: 3, height: 2 });

@@ -7,8 +7,8 @@ interface CustomState {
 }
 
 type CustomAction = {readonly type: 'score'} | {readonly type: 'unlock'};
-type CustomEvent = {readonly type: 'scored'; readonly amount: number};
-type CustomEffect = {readonly type: 'celebrate'};
+interface CustomEvent {readonly type: 'scored'; readonly amount: number}
+interface CustomEffect {readonly type: 'celebrate'}
 type CustomFailure = 'locked';
 
 type CustomTransition = StateTransition<
