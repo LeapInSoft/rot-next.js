@@ -98,17 +98,16 @@ Regenerate `dist/example.bundle.js` after changing `example.source.js` or rebuil
 ## Basic addon composition
 
 [`basic-addon/index.html`](basic-addon/index.html) is a complete, deterministic
-combat slice rendered with `ROT.Display`. It combines immutable grid
-coordinates, entity and component registries, typed events, a bounded message
-buffer, and turn actor registration. The game rules are separated into types,
-scenario, combat, monster-turn, inventory, and keyboard-control modules. The
-slice includes player movement, melee combat, HP, death, XP, loot, inventory, a
-healing potion, and weapon/armor slots.
+combat slice rendered with `ROT.Display`. It combines entity and component
+registries, typed events, and a bounded message buffer in a repo-like
+`domain`, `application`, `adapters`, `content`, and `tests` structure. The slice
+includes player movement, melee combat, HP, death, XP, loot, inventory, a healing
+potion, and weapon/armor slots.
 
-Build the supported TypeScript addon modules to `lib/addons/` and serve the repository from the root:
+Build the library and addon modules, then serve the repository from the root:
 
 ```text
-npm run examples:addons
+npm run build
 npm run examples:serve
 ```
 
