@@ -73,16 +73,23 @@ Coordinates the domain operations and owns the turn flow. The game service:
 - Produces state transitions and messages.
 - Defines the public state-transition boundary used by the browser adapter.
 
+### `example.js`
+
+Acts as the composition root for the runnable example. It creates the initial
+game state and addon registries, wires state transitions and events, then passes
+those dependencies to the browser scene.
+
 ### `src/adapters/`
 
 Connects the application to external systems and framework services:
 
-- `browser_scene.js` creates the `ROT.Display` scene, wires addons and browser
-  events, renders the HUD, and exposes the scene lifecycle.
+- `browser_scene.js` creates the `ROT.Display`, renders from game state and the
+  supplied registries, handles browser keyboard events, and exposes the scene
+  lifecycle.
 - `keyboard_controls.js` translates keyboard input into game actions.
 
-The entity, component, event, and text-buffer addons remain implementation
-details of this adapter. Game rules do not depend directly on the browser.
+The entity, component, event, and text-buffer addons are assembled by
+`example.js`; game rules do not depend directly on the browser.
 
 ### `src/content/`
 

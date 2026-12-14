@@ -39,6 +39,72 @@ describe("browser examples", function() {
 		scene.destroy();
 	}, 60_000);
 
+	it("builds addon registries from the supplied initial game state", async function() {
+		interface BasicAddonState {
+			turn: number;
+			player: {
+				id: string;
+				name: string;
+				position: {x: number; y: number};
+				hp: number;
+				maxHp: number;
+				attack: number;
+				xp: number;
+				alive: boolean;
+				inventory: {id: string; name: string}[];
+				equipment: {weapon?: {name: string}; armor?: {name: string}};
+			};
+			monster: {
+				id: string;
+				name: string;
+				position: {x: number; y: number};
+				hp: number;
+				attack: number;
+				xpReward: number;
+				drops: {id: string; name: string}[];
+				alive: boolean;
+			};
+			groundLoot: {position: {x: number; y: number}}[];
+		}
+		interface BasicAddonScene {
+			readonly entities: {
+				get(id: string): {id: string; name: string} | undefined;
+			};
+			readonly positions: {
+				get(id: string): {entityId: string; x: number; y: number} | undefined;
+			};
+			destroy(): void;
+		}
+		const {createInitialGameState} = await vi.importActual<{
+			createInitialGameState(): BasicAddonState;
+		}>("../../examples/basic-addon/src/application/game_service.js");
+		const initialState = createInitialGameState();
+		initialState.player.id = "custom-hero";
+		initialState.player.name = "Custom hero";
+		initialState.monster.id = "custom-monster";
+		initialState.monster.name = "Custom monster";
+
+		const {createBasicAddonScene} = await vi.importActual<{
+			createBasicAddonScene(options: {initialState: BasicAddonState}): BasicAddonScene;
+		}>("../../examples/basic-addon/example.js");
+		const scene = createBasicAddonScene({initialState});
+
+		expect(scene.entities.get("custom-hero")).toEqual({
+			id: "custom-hero",
+			name: "Custom hero"
+		});
+		expect(scene.entities.get("custom-monster")).toEqual({
+			id: "custom-monster",
+			name: "Custom monster"
+		});
+		expect(scene.positions.get("custom-hero")).toEqual({
+			entityId: "custom-hero",
+			x: initialState.player.position.x,
+			y: initialState.player.position.y
+		});
+		scene.destroy();
+	});
+
 	it("appends a display container from the prebuilt-bundle entry point", function() {
 		const bundle = readFileSync(resolve("dist/rot.js"), "utf8");
 		const example = readFileSync(resolve("examples/dist/example.js"), "utf8");

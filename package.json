@@ -66,7 +66,7 @@
     "test:prepare": "npm run typecheck && npm run bundle && npm run addons:build && npm run examples:bundle",
     "pretest": "npm run test:prepare",
     "test": "npm run typecheck:tests && npm run typecheck:consumer:check && vitest run",
-    "test:examples": "npm run test:prepare && vitest run tests/exemples",
+    "test:examples": "npm run test:prepare && vitest run tests/examples",
 
     "examples:serve": "http-server . -p 8080 -c-1",
     "prepack": "npm run build"
